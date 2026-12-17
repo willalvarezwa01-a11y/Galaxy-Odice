@@ -13,7 +13,9 @@ import {
   Globe,
   Hammer,
   Map as MapIcon,
+  Maximize2,
   MessageSquare,
+  Minimize2,
   Rocket,
   RotateCw,
   ScanSearch,
@@ -195,8 +197,29 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   const [draftServerUrl, setDraftServerUrl] = useState(mpCustomServerUrl);
   const [chatInput, setChatInput] = useState('');
   const [copiedInvite, setCopiedInvite] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const isOnline = useOnlineStatus();
+
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // ignore on browsers where fullscreen API is restricted
+    }
+  };
 
   useEffect(() => {
     setDraftName(mpPlayerName);
@@ -600,6 +623,17 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               }`}
             >
               <Gamepad2 className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+              aria-label="Pantalla completa"
+              className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg px-2 transition-colors sm:min-h-[34px] ${
+                isFullscreen ? 'bg-cyan-500/25 text-cyan-200' : 'text-slate-300 hover:bg-white/10'
+              }`}
+            >
+              {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
             </button>
             <button
               type="button"
@@ -1967,24 +2001,26 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="rounded-xl border border-white/10 bg-white/5 p-4">
                       <h4 className="font-display text-sm font-bold text-white">
-                        Proyecto /android e Iconos Listos
+                        APK Pantalla Full Listo
                       </h4>
                       <ul className="mt-2 flex flex-col gap-1.5 text-xs text-slate-300">
-                        <li>✓ Carpeta nativa /android generada y sincronizada con dist/</li>
-                        <li>✓ Mipmap Android mdpi..xxxhdpi + Icono Adaptativo v26</li>
-                        <li>✓ Splash Screen nativo y aceleración WebGL por hardware</li>
-                        <li>✓ PWA Offline + Icono Maestro 1024×1024 y Banner 16:9</li>
+                        <li>✓ Modo inmersivo Edge-to-Edge sin barra de estado ni navegación</li>
+                        <li>✓ Carpeta /android sincronizada + soporte de notch y pantalla activa</li>
+                        <li>✓ Iconos mdpi..xxxhdpi + Adaptativo v26 + Splash Screen nativo</li>
+                        <li>✓ Workflow automático en .github/workflows/build-apk.yml</li>
                       </ul>
                     </div>
 
                     <div className="rounded-xl border border-white/10 bg-white/5 p-4">
                       <h4 className="font-display text-sm font-bold text-white">
-                        Generar Archivo .APK (Android Studio / Gradle)
+                        Descargar o Compilar Archivo .APK
                       </h4>
+                      <p className="mt-1.5 text-xs text-slate-300">
+                        1. Sube a <strong>GitHub</strong> y entra en la pestaña <strong>Actions → Build Android APK</strong> para descargar el archivo <code className="text-cyan-300">OdiseaSolar3D-debug-apk</code> sin instalar nada.
+                      </p>
                       <pre className="mt-2 overflow-x-auto rounded-lg bg-[#04070f] p-2.5 font-mono-num text-[11px] leading-relaxed text-cyan-300">
-{`npm run apk:sync
-npx cap open android
-# O directo por consola con Android SDK:
+{`# O compilar en tu PC con Android Studio / SDK:
+npm run apk:sync
 cd android && ./gradlew assembleDebug`}
                       </pre>
                     </div>

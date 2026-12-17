@@ -234,9 +234,21 @@ async function bootstrap() {
 
   const server = http.createServer(app);
   const wss = new WebSocketServer({
-    server,
-    path: '/ws',
+    noServer: true,
     maxPayload: 32 * 1024,
+  });
+
+  server.on('upgrade', (req, socket, head) => {
+    try {
+      const url = new URL(req.url || '/', 'http://127.0.0.1');
+      if (url.pathname === '/ws') {
+        wss.handleUpgrade(req, socket, head, (ws) => {
+          wss.emit('connection', ws, req);
+        });
+      }
+    } catch {
+      socket.destroy();
+    }
   });
 
   const aliveSockets = new WeakMap<WebSocket, boolean>();
@@ -566,7 +578,15 @@ async function bootstrap() {
     const vite = await viteMod.createServer({
       server: {
         middlewareMode: true,
-        hmr: process.env.DISABLE_HMR !== 'true',
+        hmr: {
+          server,
+          path: '/vite-hmr',
+        },
+        ws: {
+          server,
+          path: '/vite-hmr',
+        },
+        watch: process.env.DISABLE_HMR === 'true' ? null : undefined,
       },
       appType: 'spa',
     });
