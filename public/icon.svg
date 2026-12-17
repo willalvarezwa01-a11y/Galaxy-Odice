@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#0d1b3e" />
+      <stop offset="100%" stop-color="#050811" />
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="visor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="158" fill="none" stroke="url(#ring)" stroke-width="14" opacity="0.85" />
+  <ellipse cx="256" cy="272" rx="195" ry="54" transform="rotate(-22 256 272)" fill="none" stroke="#f59e0b" stroke-width="16" opacity="0.88" />
+  <circle cx="256" cy="248" r="102" fill="#0f172a" stroke="#38bdf8" stroke-width="10" />
+  <ellipse cx="268" cy="250" rx="68" ry="52" fill="url(#visor)" />
+  <path d="M352 308 L408 264 L388 332 L364 318 Z" fill="#38bdf8" />
+</svg>

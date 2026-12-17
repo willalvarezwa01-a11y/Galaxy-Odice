@@ -1,0 +1,14 @@
+{
+	"appId": "com.odiseasolar.game",
+	"appName": "Odisea Solar 3D",
+	"webDir": "dist",
+	"backgroundColor": "#050811",
+	"android": {
+		"allowMixedContent": false,
+		"backgroundColor": "#050811",
+		"webContentsDebuggingEnabled": false
+	},
+	"server": {
+		"androidScheme": "https"
+	}
+}

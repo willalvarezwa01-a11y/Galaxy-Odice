@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: odisea-solar-3d-server
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production node server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

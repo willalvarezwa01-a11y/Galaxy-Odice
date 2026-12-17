@@ -1,0 +1,6 @@
+{
+  "name": "Odisea Solar 3D",
+  "description": "Juego de aventura espacial 3D en mundo abierto por todo el Sistema Solar, con exploración planetaria, flora y fauna alienígena, construcción de bases y misiones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
