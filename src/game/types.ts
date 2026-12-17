@@ -31,6 +31,11 @@ export interface WeaponBlueprint {
   knockback: number;
   aoeRadius: number;
   gravityScale: number;
+  magSize: number;
+  reloadTime: number;
+  adsFov: number;
+  adsSpreadMult: number;
+  critMult: number;
   color: number;
   cost: {
     titanium: number;
@@ -250,14 +255,21 @@ export interface SaveState {
 export interface HudPrompt {
   text: string;
   actionKey: string;
-  kind: 'land' | 'takeoff' | 'scan' | 'harvest' | 'npc' | 'rover_enter' | 'relic' | 'info';
+  kind: 'land' | 'takeoff' | 'scan' | 'harvest' | 'npc' | 'rover_enter' | 'relic' | 'crate' | 'info';
   targetId?: string;
 }
 
 export interface RadarBlip {
   dx: number; // normalized -1..1 relative to player facing
   dz: number; // normalized -1..1
-  kind: 'ship' | 'rover' | 'npc' | 'drone' | 'pirate' | 'species' | 'structure' | 'relic' | 'player';
+  kind: 'ship' | 'rover' | 'npc' | 'drone' | 'pirate' | 'species' | 'structure' | 'relic' | 'player' | 'crate' | 'barrel' | 'waypoint';
+}
+
+export interface MapMarkerItem {
+  x: number;
+  z: number;
+  kind: 'player' | 'ship' | 'rover' | 'npc' | 'hostile' | 'relic' | 'structure' | 'crate' | 'barrel';
+  label?: string;
 }
 
 export type HudScalePreset = 'compact' | 'normal' | 'large';
@@ -288,6 +300,17 @@ export interface EngineTelemetry {
   buildValid: boolean;
   coords: { x: number; y: number; z: number };
   radarBlips: RadarBlip[];
+  ammo: number;
+  maxAmmo: number;
+  isReloading: boolean;
+  reloadProgress: number;
+  isAiming: boolean;
+  hitmarkerTone: 'none' | 'normal' | 'crit' | 'kill';
+  killStreak: number;
+  waypoint: { x: number; z: number } | null;
+  isDowned: boolean;
+  worldRadius: number;
+  mapMarkers: MapMarkerItem[];
 }
 
 export type MultiplayerStatus = 'disconnected' | 'connecting' | 'connected' | 'error';

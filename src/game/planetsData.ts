@@ -7,7 +7,7 @@ import {
   WeaponBlueprint,
 } from './types';
 
-// Deterministic open-world terrain height function (960x960 expanded world, rim at 425m)
+// Deterministic open-world terrain height function (1400x1400 expanded world, rim at 585m)
 export function groundHeightAt(planet: PlanetConfig, x: number, z: number): number {
   const f = planet.terrainFrequency;
   const a = planet.terrainAmplitude;
@@ -20,15 +20,15 @@ export function groundHeightAt(planet: PlanetConfig, x: number, z: number): numb
   const h1 = Math.sin(x * f + s) * Math.cos(z * f * 0.9 - s * 0.7);
   const h2 = Math.sin((x + z) * f * 1.85 + s * 1.3) * 0.48;
   const h3 = Math.cos(x * f * 3.3 - z * f * 2.7 + s * 2.1) * 0.22;
-  // Extra outer canyon & highland ridges for expanded 960x960 terrain
-  const outerBlend = Math.min(1, Math.max(0, (distOrigin - 135) / 90));
-  const h4 = Math.sin(x * f * 0.55 - z * f * 0.62 + s * 3.1) * 0.85 * outerBlend;
+  // Extra outer canyon & highland ridges for expanded 1400x1400 terrain
+  const outerBlend = Math.min(1, Math.max(0, (distOrigin - 150) / 110));
+  const h4 = Math.sin(x * f * 0.52 - z * f * 0.58 + s * 3.1) * 0.95 * outerBlend;
 
-  // Natural outer mountain perimeter beyond playable radius 425m
-  const rimStart = 425;
+  // Natural outer mountain perimeter beyond playable radius 585m
+  const rimStart = 585;
   const rimBoost =
     distOrigin > rimStart
-      ? Math.pow((distOrigin - rimStart) / 28, 1.65) * (6.2 + Math.sin(Math.atan2(z, x) * 10 + s) * 2.2)
+      ? Math.pow((distOrigin - rimStart) / 30, 1.65) * (6.8 + Math.sin(Math.atan2(z, x) * 10 + s) * 2.4)
       : 0;
 
   return (h1 + h2 + h3 + h4) * a * flatBlend + rimBoost;
@@ -871,15 +871,20 @@ export const WEAPON_BLUEPRINTS: WeaponBlueprint[] = [
     id: 'plasma_rifle',
     name: 'Rifle de Plasma MK-I',
     shortName: 'Plasma',
-    description: 'Rifle estándar equilibrado de ráfagas de plasma azul con alta precisión.',
-    damage: 1,
-    cooldown: 0.24,
-    speed: 82,
+    description: 'Rifle táctico equilibrado de ráfagas rápidas con cargador de 30 cargas y mira de precisión.',
+    damage: 1.15,
+    cooldown: 0.16,
+    speed: 96,
     pellets: 1,
-    spread: 0.015,
+    spread: 0.022,
     knockback: 6,
     aoeRadius: 0,
     gravityScale: 0,
+    magSize: 30,
+    reloadTime: 1.45,
+    adsFov: 46,
+    adsSpreadMult: 0.25,
+    critMult: 1.65,
     color: 0x22d3ee,
     cost: { titanium: 0, crystals: 0, bioData: 0 },
   },
@@ -887,15 +892,20 @@ export const WEAPON_BLUEPRINTS: WeaponBlueprint[] = [
     id: 'scatter_blaster',
     name: 'Escopeta Sónica Estelar',
     shortName: 'Sónica',
-    description: 'Dispara 5 proyectiles en abanico que empujan con fuerza física a mobs y piratas.',
-    damage: 0.85,
-    cooldown: 0.46,
-    speed: 68,
-    pellets: 5,
-    spread: 0.14,
+    description: 'Dispara 6 proyectiles en abanico que destrozan coberturas y empujan enemigos a corta distancia.',
+    damage: 0.9,
+    cooldown: 0.44,
+    speed: 74,
+    pellets: 6,
+    spread: 0.13,
     knockback: 18,
     aoeRadius: 0,
     gravityScale: 0,
+    magSize: 8,
+    reloadTime: 1.85,
+    adsFov: 52,
+    adsSpreadMult: 0.52,
+    critMult: 1.4,
     color: 0xf43f5e,
     cost: { titanium: 22, crystals: 15, bioData: 5 },
   },
@@ -903,15 +913,20 @@ export const WEAPON_BLUEPRINTS: WeaponBlueprint[] = [
     id: 'rail_sniper',
     name: 'Cañón Riel Cuántico',
     shortName: 'Riel',
-    description: 'Rayo electromagnético ultrarrápido de largo alcance con daño devastador.',
-    damage: 3.2,
-    cooldown: 0.56,
-    speed: 145,
+    description: 'Rifle francotirador electromagnético con mira telescópica de largo alcance y multiplicador crítico ×2.15.',
+    damage: 3.6,
+    cooldown: 0.58,
+    speed: 175,
     pellets: 1,
-    spread: 0.002,
+    spread: 0.008,
     knockback: 15,
     aoeRadius: 0,
     gravityScale: 0,
+    magSize: 6,
+    reloadTime: 2.05,
+    adsFov: 28,
+    adsSpreadMult: 0.05,
+    critMult: 2.15,
     color: 0xc084fc,
     cost: { titanium: 35, crystals: 26, bioData: 15 },
   },
@@ -919,15 +934,20 @@ export const WEAPON_BLUEPRINTS: WeaponBlueprint[] = [
     id: 'nova_launcher',
     name: 'Lanzador Nova Gravitatorio',
     shortName: 'Nova',
-    description: 'Lanza granadas de plasma sujetas a la gravedad planetaria con onda expansiva.',
-    damage: 3.0,
+    description: 'Lanza granadas de plasma explosivas capaces de destruir rocas, barriles y escuadrones enteros.',
+    damage: 3.5,
     cooldown: 0.72,
-    speed: 44,
+    speed: 52,
     pellets: 1,
     spread: 0.02,
     knockback: 24,
-    aoeRadius: 8.5,
+    aoeRadius: 9.5,
     gravityScale: 1.0,
+    magSize: 4,
+    reloadTime: 2.3,
+    adsFov: 48,
+    adsSpreadMult: 0.35,
+    critMult: 1.3,
     color: 0xfbbf24,
     cost: { titanium: 45, crystals: 35, bioData: 25 },
   },
