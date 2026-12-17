@@ -300,17 +300,17 @@ export interface EngineTelemetry {
   buildValid: boolean;
   coords: { x: number; y: number; z: number };
   radarBlips: RadarBlip[];
-  ammo: number;
-  maxAmmo: number;
-  isReloading: boolean;
-  reloadProgress: number;
-  isAiming: boolean;
-  hitmarkerTone: 'none' | 'normal' | 'crit' | 'kill';
-  killStreak: number;
-  waypoint: { x: number; z: number } | null;
-  isDowned: boolean;
-  worldRadius: number;
-  mapMarkers: MapMarkerItem[];
+  ammo?: number;
+  maxAmmo?: number;
+  isReloading?: boolean;
+  reloadProgress?: number;
+  isAiming?: boolean;
+  hitmarkerTone?: 'none' | 'normal' | 'crit' | 'kill';
+  killStreak?: number;
+  waypoint?: { x: number; z: number } | null;
+  isDowned?: boolean;
+  worldRadius?: number;
+  mapMarkers?: MapMarkerItem[];
 }
 
 export type MultiplayerStatus = 'disconnected' | 'connecting' | 'connected' | 'error';

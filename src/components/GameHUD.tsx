@@ -135,6 +135,9 @@ const BLIP_COLOR: Record<RadarBlip['kind'], string> = {
   structure: '#a78bfa',
   relic: '#e879f9',
   player: '#22d3ee',
+  crate: '#f59e0b',
+  barrel: '#ef4444',
+  waypoint: '#fde047',
 };
 
 export const GameHUD: React.FC<GameHUDProps> = ({
